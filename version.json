@@ -1,6 +1,6 @@
 {
-  "version": "1.3.4",
-  "changelog": "v1.3.4 — Perbaikan kritis: update otomatis sering gagal terdeteksi/diterapkan (cache CDN GitHub)",
+  "version": "1.3.6",
+  "changelog": "v1.3.6 — Fitur baru: item Trailer Gandeng (+150 slot tas) & opsi \"Jual Semua\" di Jual Eceran (global + pilih per-obat)",
   "countdown": 5,
   "mandatory": false
 }
