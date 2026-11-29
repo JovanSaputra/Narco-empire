@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>NARCO EMPIRE v1.3.4</title>
+<title>NARCO EMPIRE v1.3.6</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8a0818">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2533,7 +2533,7 @@ html.ne-sup .ne-sup-chip,html.ne-sup .ne-sup-splash-btn{border-color:rgba(242,19
   <div class="ld-corner br"></div>
   <!-- Top strip -->
   <div class="ld-topbar">
-    <div class="ld-topbar-l">NARCO EMPIRE · v1.3.4</div>
+    <div class="ld-topbar-l">NARCO EMPIRE · v1.3.6</div>
     <div class="ld-topbar-r"><div class="ld-topbar-dot"></div>LOADING</div>
   </div>
   <!-- Main body -->
@@ -2543,7 +2543,7 @@ html.ne-sup .ne-sup-chip,html.ne-sup .ne-sup-splash-btn{border-color:rgba(242,19
       <div class="ld-skull">💀</div>
       <div class="ld-title">NARCO</div>
       <div class="ld-subtitle">EMPIRE</div>
-      <div class="ld-ver-badge">v1.3.4 · CARTEL SIMULATION · 2026</div>
+      <div class="ld-ver-badge">v1.3.6 · CARTEL SIMULATION · 2026</div>
     </div>
     <!-- Separator -->
     <div class="ld-sep"></div>
@@ -2628,7 +2628,7 @@ html.ne-sup .ne-sup-chip,html.ne-sup .ne-sup-splash-btn{border-color:rgba(242,19
       <span class="spl-t1">NARCO</span>
       <span class="spl-t2">EMPIRE</span>
       <div class="spl-sub">BANGUN KERAJAAN KARTELMU DARI NOL</div>
-      <div class="spl-ver">v1.3.4 · BUILD 2026</div>
+      <div class="spl-ver">v1.3.6 · BUILD 2026</div>
       <span class="ne-sup-chip" id="ne-sup-chip">💎 SUPPORTER</span>
       <div style="height:14px;"></div>
       <!-- Stats row -->
@@ -3337,12 +3337,14 @@ const SHOP_ITEMS=[
   {id:'sedan',    cat:'kendaraan', name:'Sedan Kaca Film',   name_en:'Tinted Sedan',        icon:'🚗', price:4500, eff:'-12% heat, +20 slot tas',     eff_en:'-12% heat, +20 bag slots',         desc:'Sedan dengan kaca film gelap.',                                desc_en:'Sedan with dark tinted windows.'},
   {id:'suv',      cat:'kendaraan', name:'SUV Lapis Baja',    name_en:'Armored SUV',         icon:'🚙', price:15000,eff:'-20% heat, +45 slot tas',     eff_en:'-20% heat, +45 bag slots',         desc:'SUV dengan pelat baja tersembunyi.',                           desc_en:'SUV with hidden steel plating.'},
   {id:'truk',     cat:'kendaraan', name:'Truk Kargo',        name_en:'Cargo Truck',         icon:'🚛', price:25000,eff:'-10% heat, +100 slot tas',    eff_en:'-10% heat, +100 bag slots',        desc:'Truk kargo modif, gudang berjalan.',                           desc_en:'Modified cargo truck, rolling warehouse.'},
+  {id:'trailer',  cat:'kendaraan', name:'Trailer Gandeng',   name_en:'Tow Trailer',         icon:'🚐', price:45000,eff:'+150 slot tas',                eff_en:'+150 bag slots',                   desc:'Trailer tambahan yang digandeng di belakang. Kapasitas tas melonjak drastis.', desc_en:'An extra trailer towed behind. Bag capacity jumps drastically.'},
   {id:'lab_basic',cat:'lab',       name:'Lab Sederhana',     name_en:'Basic Lab',           icon:'🧪', price:2000, eff:'Aktifkan produksi Cristal',   eff_en:'Enables Cristal production',        desc:'Lab rakitan di gudang tersembunyi.',                           desc_en:'Makeshift lab in a hidden warehouse.'},
   {id:'lab_med',  cat:'lab',       name:'Lab Medium',        name_en:'Medium Lab',          icon:'⚗️', price:8000, eff:'Produksi x2 lebih banyak',   eff_en:'Production x2 output',              desc:'Lab lebih efisien dan aman.',                                  desc_en:'More efficient and safer lab.'},
   {id:'lab_adv',  cat:'lab',       name:'Lab Canggih',       name_en:'Advanced Lab',        icon:'🔬', price:28000,eff:'Produksi x3, kualitas premium',eff_en:'Production x3, premium quality',  desc:'Lab berteknologi tinggi.',                                     desc_en:'High-tech advanced laboratory.'},
   {id:'safehouse',cat:'lab',       name:'Safehouse',         icon:'🏠', price:3500, eff:'+150 kapasitas gudang',        eff_en:'+150 warehouse capacity',           desc:'Gudang penyimpanan tersembunyi.',                              desc_en:'Hidden storage warehouse.'},
   {id:'scanner',  cat:'intel',     name:'Scanner Polisi',    name_en:'Police Scanner',    icon:'📡', price:800,  eff:'Heat naik 20% lebih lambat',  eff_en:'Heat rises 20% slower',            desc:'Pemindai frekuensi radio polisi.',                             desc_en:'Police radio frequency scanner.'},
   {id:'informan', cat:'intel',     name:'Jaringan Informan', name_en:'Informant Network', icon:'🕵️',price:2500, eff:'Heat naik 35% lebih lambat',  eff_en:'Heat rises 35% slower',            desc:'Jaringan intel lapangan luas.',                                desc_en:'Extensive field intelligence network.'},
+  {id:'kontak_jalanan',cat:'intel',name:'Kontak Jalanan',    name_en:'Street Contact',    icon:'📻', price:2200, eff:'Heat otomatis -2%/hari tambahan',eff_en:'Auto heat -2%/day extra',       desc:'Jaringan kontak kecil di jalanan yang kasih info dini soal patroli.', desc_en:'A small network of street contacts who tip you off about patrols early.'},
   {id:'abogado',  cat:'intel',     name:'Abogado Korup',     name_en:'Corrupt Lawyer',     icon:'⚖️', price:5000, eff:'Sogok polisi 40% lebih murah',eff_en:'Bribing police 40% cheaper',       desc:'Pengacara yang bisa menyuap hakim.',                           desc_en:'Lawyer who can bribe judges.'},
   {id:'politico', cat:'intel',     name:'Politico Bayaran',  name_en:'Paid Politician',  icon:'🤝', price:18000,eff:'Heat otomatis -5/hari',       eff_en:'Auto heat -5/day',                  desc:'Pejabat daerah dalam genggaman kartel.',                       desc_en:'Local official in the cartel\'s pocket.'},
   {id:'penthouse',   cat:'properti', name:'Penthouse El Jefe',    name_en:'Penthouse El Jefe',     icon:'🏨', price:25000,  eff:'Tiap hari: Estilo +2, Loyalty +1',              eff_en:'Every day: Estilo +2, Loyalty +1',              desc:'Penthouse puncak kota. Simbol kekuasaan tertinggi. Beli di Ciudad → Penthouse, atau langsung di sini.', desc_en:'Top-floor penthouse. The ultimate power symbol. Buy here or at Ciudad → Penthouse.'},
@@ -5131,7 +5133,7 @@ function advanceDay(){
   // FIX: Penthouse "Sewa Semalam" sets G._penthouseDecay2x flag for 2x decay this day-end
   const penthouseBonus = G._penthouseDecay2x ? 2.0 : 1.0;
   if(G._penthouseDecay2x){ G._penthouseDecay2x = false; }
-  const decay=Math.floor((3+(G.items.politico?5:0))*loyHeatMult*penthouseBonus);
+  const decay=Math.floor((3+(G.items.politico?5:0)+(G.items.kontak_jalanan?2:0))*loyHeatMult*penthouseBonus);
   G.heat=clamp(G.heat-decay,0,100);
   // Ally rep bonus
   const allies=G.rivals.filter(r=>r.rel==='ally');
@@ -7685,14 +7687,14 @@ function renderShop(){
   const CATS = EN ? [
     {id:'properti', icon:'🏠', nm:'PROPERTY',   sub:'Warehouses & permanent assets',  price:'$8K–$80K'},
     {id:'senjata',  icon:'🔫', nm:'WEAPONS',    sub:'Increase combat power',           price:'$150–$6K'},
-    {id:'kendaraan',icon:'🚗', nm:'VEHICLES',   sub:'Reduce Heat & expand bag',        price:'$1.2K–$25K'},
+    {id:'kendaraan',icon:'🚗', nm:'VEHICLES',   sub:'Reduce Heat & expand bag',        price:'$1.2K–$45K'},
     {id:'lab',      icon:'🧪', nm:'LAB',        sub:'Cristal production chain',        price:'$2K–$28K'},
     {id:'proteksi', icon:'🛡️', nm:'PROTECTION', sub:'Reduce damage taken',             price:'$600–$4.5K'},
     {id:'intel',    icon:'👁', nm:'INTEL',      sub:'Intel & heat reduction',          price:'$800–$18K'},
   ] : [
     {id:'properti', icon:'🏠', nm:'PROPERTI',   sub:'Gudang & aset permanen',         price:'$8K–$80K'},
     {id:'senjata',  icon:'🔫', nm:'SENJATA',    sub:'Tingkatkan daya tempur',          price:'$150–$6K'},
-    {id:'kendaraan',icon:'🚗', nm:'KENDARAAN',  sub:'Kurangi Heat & perluas tas',      price:'$1.2K–$25K'},
+    {id:'kendaraan',icon:'🚗', nm:'KENDARAAN',  sub:'Kurangi Heat & perluas tas',      price:'$1.2K–$45K'},
     {id:'lab',      icon:'🧪', nm:'LAB',        sub:'Produksi Cristal',                price:'$2K–$28K'},
     {id:'proteksi', icon:'🛡️', nm:'PROTEKSI',   sub:'Kurangi damage yang diterima',   price:'$600–$4.5K'},
     {id:'intel',    icon:'👁', nm:'INTEL',      sub:'Intel & kurangi Heat',            price:'$800–$18K'},
@@ -7796,6 +7798,7 @@ function buyItem(id){
   else if(id==='sedan')G.bagCap+=20;
   else if(id==='suv')G.bagCap+=45;
   else if(id==='truk')G.bagCap+=100;
+  else if(id==='trailer')G.bagCap+=150;
   else if(id==='safehouse'){G.warehouseCap=(G.warehouseCap||0)+150;if(!G.warehouse)G.warehouse={pil:0,mota:0,extasi:0,polvo:0,cristal:0,morfin:0,h:0,fentanil:0,kimia:0};} // v1.3.3: additive (dulu Math.max → tidak ada gunanya jika sudah punya gudang properti)
   // ── NEW PROPERTY EFFECTS ──────────────────────────
   else if(id==='gudang_kecil'){G.warehouseCap=(G.warehouseCap||0)+200;if(!G.warehouse)G.warehouse={pil:0,mota:0,extasi:0,polvo:0,cristal:0,morfin:0,h:0,fentanil:0,kimia:0};}
@@ -8088,8 +8091,8 @@ function openSettings(fromGame) {
   if (ctxSub) {
     const EN = window.NE_LANG === 'en';
     ctxSub.textContent = _fromGame
-      ? ('NARCO EMPIRE v1.3.4 · ' + (EN ? 'IN-GAME' : 'DALAM GAME'))
-      : 'NARCO EMPIRE v1.3.4';
+      ? ('NARCO EMPIRE v1.3.6 · ' + (EN ? 'IN-GAME' : 'DALAM GAME'))
+      : 'NARCO EMPIRE v1.3.6';
   }
   document.getElementById('scr-settings').classList.add('on');
 }
@@ -8597,6 +8600,36 @@ function doActionBribe(){
   });
 }
 
+// ─── LAY LOW ACTION ──────────────────────────────
+// Opsi baru: penurunan heat yang PASTI terjadi (tidak gacha spt Istirahat)
+// dan biayanya mengikuti kekayaan pemain (bukan heat), jadi tetap terjangkau
+// di awal permainan dan tidak terjebak siklus "heat tinggi = sogok makin mahal".
+function doActionLayLow(){
+  if(typeof G==='undefined'||G.actionsLeft<=0) return;
+  const EN=window.NE_LANG==='en';
+  const cost=Math.max(80,Math.floor(G.money*0.025));
+  const reduc=rand(10,18);
+  const lines=[
+    {ic:'🧥',txt:EN?'Changing clothes, switching routes...':'Ganti baju, ganti rute biasa...'},
+    {ic:'🏚️',txt:EN?'Laying low in a quiet spot for a while...':'Menghilang sejenak di tempat sepi...'},
+    {ic:'🚕',txt:EN?'Paying off a few loose ends along the way...':'Menutup beberapa biaya kecil selama bersembunyi...',val:'-'+fmt(cost),valCls:'neg'},
+    {ic:'📉',txt:(EN?`Police attention fades ${reduc}%...`:`Perhatian polisi memudar ${reduc}%...`),val:`-${reduc}%`,valCls:'pos'}
+  ];
+  showActionPopup({
+    label:EN?'LOW PROFILE':'JAGA JARAK',icon:'🥷',
+    title:EN?'LAY LOW':'CARI AMAN',sub:EN?'Disappear from the radar for a while':'Menghilang sementara dari radar',
+    lines,stepMs:580
+  },()=>{
+    spendSlot();
+    G.money=Math.max(0,G.money-cost);G.heat=clamp(G.heat-reduc,0,100);
+    addLog(EN?`Laid low for a while (${fmt(cost)}). Heat dropped ${reduc}%.`:`Cari aman sejenak (${fmt(cost)}). Heat turun ${reduc}%.`,'event');
+    saveGame();renderHome();
+    return {icon:'🥷',headline:EN?'OFF THE RADAR':'LOLOS RADAR',cls:'win',
+      detail:EN?`Spent: <strong style="color:var(--red)">${fmt(cost)}</strong><br>Heat dropped: <strong style="color:var(--g2)">-${reduc}%</strong><br>Nobody saw you for a while.`
+              :`Dikeluarkan: <strong style="color:var(--red)">${fmt(cost)}</strong><br>Heat turun: <strong style="color:var(--g2)">-${reduc}%</strong><br>Tidak ada yang melihatmu sejenak.`};
+  });
+}
+
 // ─── RISKY ACTION ────────────────────────────────
 function doActionRisky(){
   if(typeof G==='undefined'||G.actionsLeft<=0) return;
@@ -8803,6 +8836,7 @@ function doAction(type){
   if(type==='ops')          doActionOps();
   else if(type==='recruit') doActionRecruit();
   else if(type==='bribe')   doActionBribe();
+  else if(type==='laylow')  doActionLayLow();
   else if(type==='risky')   doActionRisky();
   else if(type==='rest')    doActionRest();
   else {
@@ -12300,6 +12334,10 @@ const LANG_DICT = {
   act_bribe_desc_pfx:{id:'Bayar polisi berpaling. Biaya: ', en:'Pay police to look away. Cost: '},
   act_bribe_warn_money:{id:'⚠ Uang tidak cukup', en:'⚠ Not enough money'},
   act_bribe_warn_heat:{id:'⚠ Heat sudah rendah', en:'⚠ Heat already low'},
+  act_laylow_name:{id:'Cari Aman',            en:'Lay Low'},
+  act_laylow_desc_pfx:{id:'Menghilang sementara dari radar. Heat pasti turun. Biaya: ', en:'Disappear off the radar for a while. Heat guaranteed to drop. Cost: '},
+  act_laylow_warn_heat:{id:'⚠ Heat sudah rendah', en:'⚠ Heat already low'},
+  act_laylow_warn_money:{id:'⚠ Uang tidak cukup', en:'⚠ Not enough money'},
   act_risky_name: {id:'Aksi Berisiko',        en:'Risky Action'},
   act_risky_desc: {id:'Curi, ancam, rampok. Untung besar — risiko besar.', en:'Steal, threaten, rob. High reward — high risk.'},
   act_wh_name:    {id:'Ambil dari Gudang',    en:'Retrieve from Warehouse'},
@@ -12789,12 +12827,14 @@ window.renderHome = function(){
   const canAct = G.actionsLeft>0;
   const hasDrugs = typeof invTotal==='function'?invTotal()>0:false;
   const bribeCost = Math.max(100,Math.floor(G.heat*28*(G.items&&G.items.abogado?0.6:1)));
+  const layLowCost = Math.max(80,Math.floor(G.money*0.025));
   const whTotal = G.warehouse?Object.values(G.warehouse).reduce((a,b)=>a+b,0):0;
   const acts=[
     {icon:'💊',name:t('act_sell_name'),desc:t('act_sell_desc'),warn:!hasDrugs?t('act_sell_warn'):null,dis:!canAct||!hasDrugs,fn:"openSellModal()"},
     {icon:'🏚️',name:t('act_ops_name'),desc:t('act_ops_desc'),warn:(typeof ownedTerrCount==='function'&&ownedTerrCount()===0)?t('act_ops_warn'):null,dis:!canAct||(typeof ownedTerrCount==='function'&&ownedTerrCount()===0),fn:"doAction('ops')"},
     {icon:'🕵️',name:t('act_rec_name'),desc:t('act_rec_desc'),dis:!canAct,fn:"doAction('recruit')"},
     {icon:'💸',name:t('act_bribe_name'),desc:t('act_bribe_desc_pfx')+fmt(bribeCost),warn:G.money<bribeCost?t('act_bribe_warn_money'):G.heat<10?t('act_bribe_warn_heat'):null,dis:!canAct||G.money<bribeCost||G.heat<10,fn:"doAction('bribe')"},
+    {icon:'🥷',name:t('act_laylow_name'),desc:t('act_laylow_desc_pfx')+fmt(layLowCost),warn:G.money<layLowCost?t('act_laylow_warn_money'):G.heat<5?t('act_laylow_warn_heat'):null,dis:!canAct||G.money<layLowCost||G.heat<5,fn:"doAction('laylow')"},
     {icon:'🎲',name:t('act_risky_name'),desc:t('act_risky_desc'),dis:!canAct,fn:"doAction('risky')"},
     {icon:'📦',name:t('act_wh_name'),desc:t('act_wh_desc_pfx')+whTotal+' '+t('g_prod_unit'),warn:!hasWarehouse()?t('act_wh_warn'):null,dis:!canAct||!hasWarehouse(),fn:"openWarehouseModal()"},
     {icon:'💤',name:t('act_rest_name'),desc:t('act_rest_desc'),dis:!canAct,fn:"doAction('rest')"}
@@ -13004,10 +13044,17 @@ window.openSellModal = function(){
   const drugs=Object.entries(G.inv).filter(([k,v])=>v>0);
   if(!drugs.length){toast(t('no_drugs'),'bad');return;}
   let html=`<div style="margin-bottom:10px;font-size:10px;color:var(--text2);">${EN?'Select amount to sell. Current market prices:':'Pilih jumlah yang ingin dijual. Harga pasar saat ini:'}</div>`;
+  html+=`<div style="display:flex;gap:6px;margin-bottom:8px;">
+    <button class="btn-gold" style="flex:1;font-size:9px;" onclick="setAllSellQty()">💰 ${EN?'SELL ALL':'JUAL SEMUA'}</button>
+    <button class="btn-b" style="flex:1;font-size:9px;" onclick="setAllSellQty(0)">✕ RESET</button>
+  </div>`;
   drugs.forEach(([k,qty])=>{
     const p=G.prices[k];const d=DRUGS[k];
+    const sellAllLink = drugs.length>1
+      ? ` · <span style="color:var(--gold);text-decoration:underline;cursor:pointer;" onclick="setDrugSellQty('${k}')">${EN?'Sell all':'Jual Semua'}</span>`
+      : '';
     html+=`<div class="qty-row">
-      <div class="qty-info"><div class="qty-nm" style="display:flex;align-items:center;gap:6px;">${drugIcon(d,'20px')} ${d.name}</div><div class="qty-d">${EN?'Stock':'Stok'}: ${qty} ${EN?'units':'unit'} · ${fmt(p)}/${EN?'unit':'unit'}</div></div>
+      <div class="qty-info"><div class="qty-nm" style="display:flex;align-items:center;gap:6px;">${drugIcon(d,'20px')} ${d.name}</div><div class="qty-d">${EN?'Stock':'Stok'}: ${qty} ${EN?'units':'unit'} · ${fmt(p)}/${EN?'unit':'unit'}${sellAllLink}</div></div>
       <div class="qty-ctrl">
         <button class="qty-btn" onclick="adjQty('${k}',-1)">−</button>
         <div class="qty-val" id="qty-${k}">0</div>
@@ -13017,10 +13064,33 @@ window.openSellModal = function(){
   });
   html+=`<div id="sell-total" style="text-align:right;font-family:var(--font-d);font-size:18px;color:var(--g2);margin-top:8px;">${EN?'Total: $0':'Total: $0'}</div>`;
   window._sellQtys={};drugs.forEach(([k])=>window._sellQtys[k]=0);
+  window._sellDrugs=drugs.map(([k])=>k);
   showModal(EN?'SELL DRUGS':'JUAL OBAT',EN?'Street network · -10% price · Normal heat':'Jaringan jalanan · -10% harga · Heat normal',html,[
     {label:t('adv_btn_cancel'),cls:'btn-b'},
     {label:EN?'SELL NOW':'JUAL SEKARANG',cls:'btn-red',fn:executeSell}
   ]);
+};
+window.setAllSellQty=function(mode){
+  // mode diabaikan = jual semua stok tiap obat; mode===0 = reset ke 0
+  if(!window._sellDrugs)return;
+  window._sellDrugs.forEach(k=>{
+    window._sellQtys[k] = (mode===0) ? 0 : (G.inv[k]||0);
+    const el=$('qty-'+k);
+    if(el)el.textContent=window._sellQtys[k];
+  });
+  let total=0;
+  Object.entries(window._sellQtys).forEach(([k,v])=>total+=v*G.prices[k]);
+  const tEl=$('sell-total'); if(tEl)tEl.textContent='Total: '+fmt(total);
+};
+window.setDrugSellQty=function(drug){
+  // Jual semua HANYA utk 1 jenis obat ini; obat lain yg sudah dipilih tidak berubah
+  if(!window._sellQtys)return;
+  window._sellQtys[drug]=G.inv[drug]||0;
+  const el=$('qty-'+drug);
+  if(el)el.textContent=window._sellQtys[drug];
+  let total=0;
+  Object.entries(window._sellQtys).forEach(([k,v])=>total+=v*G.prices[k]);
+  const tEl=$('sell-total'); if(tEl)tEl.textContent='Total: '+fmt(total);
 };
 
 /* ── PATCH: openWarehouseModal — bilingual ── */
@@ -13638,8 +13708,8 @@ window.applyLangToDOM = function(){
     const fromGame = (typeof _settingsFromGame !== 'undefined') && _settingsFromGame;
     if(ingame) ingame.style.display = fromGame ? '' : 'none';
     if(ctxSub) ctxSub.textContent = fromGame
-      ? ('NARCO EMPIRE v1.3.4 · ' + (EN ? 'IN-GAME' : 'DALAM GAME'))
-      : 'NARCO EMPIRE v1.3.4';
+      ? ('NARCO EMPIRE v1.3.6 · ' + (EN ? 'IN-GAME' : 'DALAM GAME'))
+      : 'NARCO EMPIRE v1.3.6';
   }
 };
 
@@ -13809,7 +13879,7 @@ window.addLog = function(msg, type){
     <div class="slot-panel-hdr">
       <div>
         <div class="slot-panel-hdr-t">⚙ <span data-t="s_title">PENGATURAN</span></div>
-        <div class="slot-panel-hdr-sub" id="settings-ctx-sub">NARCO EMPIRE v1.3.4</div>
+        <div class="slot-panel-hdr-sub" id="settings-ctx-sub">NARCO EMPIRE v1.3.6</div>
       </div>
       <button class="slot-close-btn" onclick="closeSettings()">✕ <span data-t="close">TUTUP</span></button>
     </div>
@@ -14868,6 +14938,15 @@ window.doActionBribe=function(){
 };
 
 /* ─────────────────────────────────────────────
+   PATCH: doActionLayLow() — quiet lay-low sound
+───────────────────────────────────────────── */
+const _origLayLow=window.doActionLayLow;
+window.doActionLayLow=function(){
+  _origLayLow&&_origLayLow();
+  setTimeout(()=>NarcoAudio.restSound(),300);
+};
+
+/* ─────────────────────────────────────────────
    PATCH: attackTerritory() — inject combat sounds
    into the showActionPopup phases via setTimeout
 ───────────────────────────────────────────── */
@@ -15636,7 +15715,7 @@ window.openSettings=function(fromGame){
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    KONFIGURASI — HANYA EDIT BAGIAN INI
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-const GAME_VERSION      = '1.3.4';
+const GAME_VERSION      = '1.3.6';
 const VERSION_MANIFEST_URL =
   'https://raw.githubusercontent.com/JovanSaputra/Narco-empire/main/version.json';
 /*
