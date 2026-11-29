@@ -1,7 +1,12 @@
 <div align="center">
 
-# 💀 NARCO EMPIRE v1.3.4
-LAST UPDATE : 27 Nov 2026
+# 💀 NARCO EMPIRE v1.3.6
+LAST UPDATE : 29 Nov 2026
+
+what's new :
+-New option to reduce heat
+-new truck that can increase bag capacity
+-bug fixed
 
 **Simulation Game • Fiction Only**
 
