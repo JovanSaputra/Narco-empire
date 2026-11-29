@@ -4,9 +4,9 @@
 LAST UPDATE : 29 Nov 2026
 
 what's new :
--New option to reduce heat
--new truck that can increase bag capacity
--bug fixed
+• New option to reduce heat
+• new truck that can increase bag capacity
+• bug fixed
 
 **Simulation Game • Fiction Only**
 
