@@ -1,6 +1,6 @@
 {
-  "version": "1.3.6",
-  "changelog": "v1.3.6 — Fitur baru: item Trailer Gandeng (+150 slot tas) & opsi \"Jual Semua\" di Jual Eceran (global + pilih per-obat)",
+  "version": "1.3.7",
+  "changelog": "v1.3.7 — Fitur baru: Dynamic World News — koran berita harian (6 kategori, 4 event baru) yang memengaruhi gameplay nyata",
   "countdown": 5,
   "mandatory": false
 }
