@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>NARCO EMPIRE v1.3.6</title>
+<title>NARCO EMPIRE v1.3.7</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8a0818">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2436,6 +2436,97 @@ html.ne-sup .np-sheet,html.ne-sup .slot-panel,html.ne-sup .settings-panel,html.n
 }
 html.ne-sup .ne-sup-chip,html.ne-sup .ne-sup-splash-btn{border-color:rgba(242,193,78,.5);}
 </style>
+<style id="ne-worldnews-css">
+/* ═══════════════════════════════════════════════════════════════
+   WORLD NEWS — koran dinamis, aditif (prefix .wn- / #scr-worldnews)
+═══════════════════════════════════════════════════════════════ */
+#scr-worldnews{
+  position:absolute;inset:0;z-index:9100;
+  background:rgba(0,0,0,.92);
+  display:none;flex-direction:column;align-items:center;
+  padding:0;backdrop-filter:blur(6px);
+}
+#scr-worldnews.on{display:flex;animation:fadein .22s ease;}
+.wn-panel{
+  background:linear-gradient(160deg,#1c1407 0%,#0d0904 100%);
+  border:1px solid var(--bord2);border-radius:6px;
+  width:calc(100% - 16px);max-width:460px;margin:10px auto;
+  box-shadow:0 0 0 1px rgba(212,149,42,.12),0 16px 50px rgba(0,0,0,.9);
+  max-height:calc(100dvh - 20px);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.wn-hdr{
+  display:flex;align-items:center;gap:10px;padding:14px 14px 12px;
+  border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.wn-hdr-ic{font-size:28px;line-height:1;}
+.wn-hdr-info{flex:1;min-width:0;}
+.wn-hdr-title{font-family:var(--font-d);font-size:19px;letter-spacing:2px;color:var(--gold2);}
+.wn-hdr-sub{font-size:9px;color:var(--text3);letter-spacing:.5px;margin-top:1px;}
+.wn-hdr-day{
+  flex-shrink:0;text-align:center;padding:5px 10px;border:1px solid var(--red);border-radius:3px;
+  background:rgba(220,20,60,.1);
+}
+.wn-hdr-day-n{font-family:var(--font-d);font-size:15px;color:var(--red2);line-height:1;}
+.wn-hdr-day-l{font-size:7.5px;color:var(--text3);letter-spacing:1px;}
+.wn-close-btn{
+  flex-shrink:0;background:none;border:1px solid var(--bord2);color:var(--text2);
+  border-radius:3px;padding:6px 9px;font-size:13px;cursor:pointer;
+}
+.wn-tabs{
+  display:flex;gap:5px;padding:9px 10px;overflow-x:auto;flex-shrink:0;
+  border-bottom:1px solid var(--border);-webkit-overflow-scrolling:touch;
+}
+.wn-tab{
+  flex-shrink:0;display:flex;align-items:center;gap:4px;padding:6px 10px;
+  border:1px solid var(--bord2);border-radius:20px;background:rgba(255,255,255,.03);
+  color:var(--text2);font-size:10px;letter-spacing:.3px;cursor:pointer;white-space:nowrap;
+}
+.wn-tab.on{border-color:var(--red);background:rgba(220,20,60,.15);color:var(--white);}
+.wn-body{flex:1;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.wn-hero{
+  border:1px solid var(--gold);border-radius:4px;overflow:hidden;margin-bottom:12px;
+  background:linear-gradient(160deg,#241607 0%,#120b03 100%);
+}
+.wn-hero-badge{
+  display:flex;align-items:center;gap:6px;padding:5px 10px;
+  background:linear-gradient(90deg,var(--red) 0%,var(--rdim) 100%);
+}
+.wn-hero-badge-tx{font-family:var(--font-d);font-size:11px;letter-spacing:2px;color:#fff;}
+.wn-hero-ic{font-size:46px;text-align:center;padding:14px 0 6px;filter:drop-shadow(0 0 14px rgba(240,184,74,.35));}
+.wn-hero-cat{padding:0 14px;font-size:9px;letter-spacing:1.5px;color:var(--gold);}
+.wn-hero-hl{padding:4px 14px 6px;font-family:var(--font-d);font-size:18px;line-height:1.25;color:var(--white);}
+.wn-hero-detail{padding:0 14px 10px;font-size:11.5px;line-height:1.55;color:var(--text2);}
+.wn-impact-row{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px;}
+.wn-chip{
+  font-size:10px;letter-spacing:.3px;padding:3px 9px;border-radius:3px;
+  border:1px solid currentColor;
+}
+.wn-chip.pos{color:var(--g2);background:rgba(39,168,90,.1);}
+.wn-chip.neg{color:var(--red2);background:rgba(220,20,60,.1);}
+.wn-chip.neutral{color:var(--gold2);background:rgba(240,184,74,.1);}
+.wn-item{
+  display:flex;gap:10px;padding:10px;margin-bottom:8px;border-radius:4px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+}
+.wn-item-ic{
+  flex-shrink:0;width:40px;height:40px;border-radius:4px;display:flex;align-items:center;
+  justify-content:center;font-size:21px;background:rgba(240,184,74,.08);border:1px solid var(--bord2);
+}
+.wn-item-body{flex:1;min-width:0;}
+.wn-item-meta{font-size:8.5px;letter-spacing:1px;color:var(--text3);margin-bottom:2px;}
+.wn-item-meta b{color:var(--gold);}
+.wn-item-hl{font-family:var(--font-d);font-size:13px;color:var(--white);line-height:1.3;margin-bottom:3px;}
+.wn-item-detail{font-size:10.5px;color:var(--text2);line-height:1.5;}
+.wn-item-impact{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.wn-item-impact .wn-chip{font-size:9px;padding:2px 7px;}
+.wn-empty{text-align:center;padding:40px 16px;color:var(--text3);font-size:11px;line-height:1.7;}
+.wn-empty-ic{font-size:36px;margin-bottom:8px;opacity:.5;}
+.wn-foot{padding:8px 14px;border-top:1px solid var(--border);flex-shrink:0;
+  font-size:9px;color:var(--text3);text-align:center;letter-spacing:.3px;}
+html.ne-sup .wn-panel{background:linear-gradient(160deg,#1c1830 0%,#0d0b14 100%);}
+html.ne-sup .wn-hero{background:linear-gradient(160deg,#1f1a36 0%,#0f0d18 100%);}
+</style>
 </head>
 <body>
 <div id="app-shell">
@@ -2533,7 +2624,7 @@ html.ne-sup .ne-sup-chip,html.ne-sup .ne-sup-splash-btn{border-color:rgba(242,19
   <div class="ld-corner br"></div>
   <!-- Top strip -->
   <div class="ld-topbar">
-    <div class="ld-topbar-l">NARCO EMPIRE · v1.3.6</div>
+    <div class="ld-topbar-l">NARCO EMPIRE · v1.3.7</div>
     <div class="ld-topbar-r"><div class="ld-topbar-dot"></div>LOADING</div>
   </div>
   <!-- Main body -->
@@ -2543,7 +2634,7 @@ html.ne-sup .ne-sup-chip,html.ne-sup .ne-sup-splash-btn{border-color:rgba(242,19
       <div class="ld-skull">💀</div>
       <div class="ld-title">NARCO</div>
       <div class="ld-subtitle">EMPIRE</div>
-      <div class="ld-ver-badge">v1.3.6 · CARTEL SIMULATION · 2026</div>
+      <div class="ld-ver-badge">v1.3.7 · CARTEL SIMULATION · 2026</div>
     </div>
     <!-- Separator -->
     <div class="ld-sep"></div>
@@ -2628,7 +2719,7 @@ html.ne-sup .ne-sup-chip,html.ne-sup .ne-sup-splash-btn{border-color:rgba(242,19
       <span class="spl-t1">NARCO</span>
       <span class="spl-t2">EMPIRE</span>
       <div class="spl-sub">BANGUN KERAJAAN KARTELMU DARI NOL</div>
-      <div class="spl-ver">v1.3.6 · BUILD 2026</div>
+      <div class="spl-ver">v1.3.7 · BUILD 2026</div>
       <span class="ne-sup-chip" id="ne-sup-chip">💎 SUPPORTER</span>
       <div style="height:14px;"></div>
       <!-- Stats row -->
@@ -3127,6 +3218,10 @@ html.ne-sup .ne-sup-chip,html.ne-sup .ne-sup-splash-btn{border-color:rgba(242,19
   <button class="more-nav-btn" id="more-btn-leaderboard" onclick="switchTabFromMore('leaderboard',this)">
     <span class="more-nav-ic">🏆</span>
     <div class="more-nav-info"><div class="more-nav-lbl" id="more-lbl-leaderboard">LEADERBOARD</div><div class="more-nav-sub" id="more-sub-leaderboard">Peringkat global semua pemain</div></div>
+  </button>
+  <button class="more-nav-btn" id="more-btn-worldnews" onclick="openWorldNews()">
+    <span class="more-nav-ic">🌐</span>
+    <div class="more-nav-info"><div class="more-nav-lbl" id="more-lbl-worldnews">WORLD NEWS</div><div class="more-nav-sub" id="more-sub-worldnews">Berita dunia hari ini</div></div>
   </button>
 </div>
 
@@ -3929,8 +4024,11 @@ function addLog(msg,type=''){
 
 // ─── NEWS QUEUE SYSTEM ───────────────────────────
 let _newsQueue=[];
-function addNews(icon,headline,detail,type){
-  _newsQueue.push({icon,headline,detail:detail||'',type:type||'intel'});
+function addNews(icon,headline,detail,type,cat){
+  const entry={icon,headline,detail:detail||'',type:type||'intel',cat:cat||'dunia',day:G.day};
+  _newsQueue.push(entry);
+  if(!G.todayNews)G.todayNews=[];
+  G.todayNews.push(entry);
 }
 function showDailyNews(){
   const EN = window.NE_LANG === 'en';
@@ -4070,7 +4168,7 @@ function closeDailyNews(){
 // Each entry: {w:weight, fn:function→{icon,headline,detail,type}|null}
 const RANDOM_EVENTS=[
   // FINANCIAL
-  {w:8,fn:()=>{
+  {w:8,cat:'ekonomi',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const b=rand(300,1400);G.money+=b;
     addLog(EN?'🍀 WINDFALL: Mysterious cash delivery! +'+fmt(b):'🍀 REZEKI: Kiriman uang misterius! +'+fmt(b),'event');
@@ -4078,7 +4176,7 @@ const RANDOM_EVENTS=[
       ?{icon:'💵',headline:'MYSTERIOUS DELIVERY',detail:'Cash '+fmt(b)+' found at a drop-point. Source: anonymous. No questions asked.',type:'good'}
       :{icon:'💵',headline:'KIRIMAN MISTERIUS',detail:'Uang cash '+fmt(b)+' ditemukan di drop-point. Sumber: anonim. Tidak ada pertanyaan.',type:'good'};
   }},
-  {w:7,fn:()=>{
+  {w:7,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const loss=rand(150,600);G.money-=loss;
     addLog(EN?'⛓️ BAIL: Member arrested by police. Pay -'+fmt(loss):'⛓️ BAIL: Anggota ditangkap polisi. Bayar -'+fmt(loss),'bad');
@@ -4086,7 +4184,7 @@ const RANDOM_EVENTS=[
       ?{icon:'⛓️',headline:'MEMBER ARRESTED',detail:'Police grabbed a crew member during an operation. Paid '+fmt(loss)+' bail to free them.',type:'bad'}
       :{icon:'⛓️',headline:'ANGGOTA DITANGKAP',detail:'Polisi menciduk satu anggota crew saat beroperasi. Bayar bail '+fmt(loss)+' untuk bebaskan.',type:'bad'};
   }},
-  {w:6,fn:()=>{
+  {w:6,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const loss=rand(200,700);G.money-=loss;
     addLog(EN?'🔫 THUGS: Local gang demanding a cut. -'+fmt(loss):'🔫 PREMAN: Geng lokal minta jatah. -'+fmt(loss),'bad');
@@ -4094,7 +4192,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🔫',headline:'LOCAL GANG SHAKEDOWN',detail:'A local gang is claiming the area and forcing a "contribution" of '+fmt(loss)+'. Pay or face open conflict.',type:'bad'}
       :{icon:'🔫',headline:'PREMAN MINTA JATAH',detail:'Geng lokal mengklaim wilayah dan memaksa "kontribusi" '+fmt(loss)+'. Bayar atau konflik terbuka.',type:'bad'};
   }},
-  {w:5,fn:()=>{
+  {w:5,cat:'ekonomi',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const earn=rand(400,1600);G.money+=earn;
     addLog(EN?'💼 BLACK DEAL: Major sudden transaction. +'+fmt(earn):'💼 DEAL GELAP: Transaksi besar mendadak. +'+fmt(earn),'good');
@@ -4102,7 +4200,7 @@ const RANDOM_EVENTS=[
       ?{icon:'💼',headline:'SURPRISE DEAL',detail:'A mysterious buyer contacted directly without intermediaries. Transaction of '+fmt(earn)+' completed smoothly.',type:'good'}
       :{icon:'💼',headline:'DEAL KEJUTAN',detail:'Pembeli misterius menghubungi langsung tanpa perantara. Transaksi '+fmt(earn)+' selesai mulus.',type:'good'};
   }},
-  {w:3,fn:()=>{
+  {w:3,cat:'ekonomi',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const big=rand(1000,3500);G.money+=big;G.rep+=rand(3,8);
     addLog(EN?'🎰 JACKPOT: Major operation succeeded! +'+fmt(big):'🎰 JACKPOT: Operasi besar sukses! +'+fmt(big),'good');
@@ -4110,7 +4208,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🎰',headline:'MAJOR OP SUCCESS!',detail:'The ambitious plan executed flawlessly without incident. Earnings '+fmt(big)+' and reputation up!',type:'good'}
       :{icon:'🎰',headline:'OPERASI BESAR SUKSES!',detail:'Rencana ambisius berjalan sempurna tanpa insiden. Pendapatan '+fmt(big)+' dan reputasi naik!',type:'good'};
   }},
-  {w:2,fn:()=>{
+  {w:2,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const big=rand(600,2200);G.money=Math.max(0,G.money-big);
     const h=rand(12,28)*getHeatMult();G.heat=clamp(G.heat+h,0,100);
@@ -4120,7 +4218,7 @@ const RANDOM_EVENTS=[
       :{icon:'🚨',headline:'OPERASI BESAR GAGAL!',detail:'Rencana ambisius berujung bencana. Kerugian '+fmt(big)+' dan terekspos polisi. Heat +'+h.toFixed(0)+'%.',type:'war'};
   }},
   // MARKET
-  {w:7,fn:()=>{
+  {w:7,cat:'ekonomi',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const keys=Object.keys(DRUGS);const drug=keys[rand(0,keys.length-1)];
     const spike=Math.floor(G.prices[drug]*rand(20,50)/100);
@@ -4131,7 +4229,7 @@ const RANDOM_EVENTS=[
       ?{icon:'📈',headline:'PRICE SPIKE',detail:DRUGS[drug].name+' is scarce on the streets. Price up '+fmt(spike)+'/unit. Sell now before it drops!',type:'intel'}
       :{icon:'📈',headline:'HARGA MELONJAK DRASTIS',detail:DRUGS[drug].name+' langka di jalanan. Harga naik '+fmt(spike)+'/unit. Jual sekarang sebelum turun!',type:'intel'};
   }},
-  {w:6,fn:()=>{
+  {w:6,cat:'ekonomi',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const keys=Object.keys(DRUGS);const drug=keys[rand(0,keys.length-1)];
     const crash=Math.floor(G.prices[drug]*rand(15,35)/100);
@@ -4142,7 +4240,7 @@ const RANDOM_EVENTS=[
       ?{icon:'📉',headline:'PRICE CRASH',detail:DRUGS[drug].name+' flooding the market. Price dropped '+fmt(crash)+'/unit. Delay selling if possible.',type:'bad'}
       :{icon:'📉',headline:'HARGA ANJLOK',detail:DRUGS[drug].name+' membanjiri pasar. Harga jatuh '+fmt(crash)+'/unit. Tunda penjualan jika bisa.',type:'bad'};
   }},
-  {w:3,fn:()=>{
+  {w:3,cat:'ekonomi',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const keys=Object.keys(DRUGS);
     keys.forEach(k=>{
@@ -4156,7 +4254,7 @@ const RANDOM_EVENTS=[
       :{icon:'🌪️',headline:'CHAOS PASAR',detail:'Situasi tidak menentu menyebabkan semua harga narkoba bergerak liar. Cek harga sebelum transaksi!',type:'intel'};
   }},
   // POLICE & HEAT
-  {w:8,fn:()=>{
+  {w:8,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const h=rand(8,22)*getHeatMult();G.heat=clamp(G.heat+h,0,100);
     addLog(EN?'🚔 POLICE: Intensive patrol. Heat +'+h.toFixed(0)+'%':'🚔 POLISI: Patroli intensif. Heat +'+h.toFixed(0)+'%','bad');
@@ -4164,7 +4262,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🚔',headline:'POLICE OPERATION',detail:'Police ramped up patrols after public reports. Avoid major operations. Heat +'+h.toFixed(0)+'%.',type:'bad'}
       :{icon:'🚔',headline:'OPERASI KEPOLISIAN',detail:'Polisi meningkatkan patroli setelah laporan warga. Hindari operasi besar. Heat +'+h.toFixed(0)+'%.',type:'bad'};
   }},
-  {w:5,fn:()=>{
+  {w:5,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const reduc=rand(8,20);G.heat=clamp(G.heat-reduc,0,100);
     addLog(EN?'📰 MEDIA: Police attention diverted. Heat -'+reduc+'%':'📰 MEDIA: Perhatian polisi beralih. Heat -'+reduc+'%','event');
@@ -4172,7 +4270,7 @@ const RANDOM_EVENTS=[
       ?{icon:'📰',headline:'POLICE ATTENTION DIVERTED',detail:'A major case in another area pulled law enforcement focus. Exploit this window. Heat -'+reduc+'%.',type:'intel'}
       :{icon:'📰',headline:'PERHATIAN POLISI BERALIH',detail:'Kasus besar di wilayah lain menarik perhatian aparat. Manfaatkan kelengahan ini. Heat -'+reduc+'%.',type:'intel'};
   }},
-  {w:4,fn:()=>{
+  {w:4,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     if(G.heat<15)return null;
     const reduc=rand(12,28);G.heat=clamp(G.heat-reduc,0,100);
@@ -4182,7 +4280,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🕵️',headline:'INSIDE TIP',detail:'An informant inside the police leaked their raid plans. Cost '+fmt(cost)+'. Heat down '+reduc+'%.',type:'intel'}
       :{icon:'🕵️',headline:'BOCORAN DARI DALAM',detail:'Informan dalam kepolisian membocorkan rencana razia. Biaya '+fmt(cost)+'. Heat turun '+reduc+'%.',type:'intel'};
   }},
-  {w:3,fn:()=>{
+  {w:3,cat:'rival',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const enemy=G.rivals.filter(r=>r.rel==='enemy'||r.rel==='war');
     if(!enemy.length)return null;
@@ -4193,7 +4291,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🚔',headline:'REPORTED TO POLICE',detail:r.icon+' '+r.name+' leaked intel on your operations to authorities as a dirty tactic. Heat +'+h.toFixed(0)+'%.',type:'war'}
       :{icon:'🚔',headline:'DILAPORKAN KE POLISI',detail:r.icon+' '+r.name+' membocorkan informasi operasimu ke aparat sebagai taktik kotor. Heat +'+h.toFixed(0)+'%.',type:'war'};
   }},
-  {w:2,fn:()=>{
+  {w:2,cat:'politik',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const reduc=rand(10,25);G.heat=clamp(G.heat-reduc,0,100);
     const bonus=rand(200,700);G.money+=bonus;
@@ -4203,7 +4301,7 @@ const RANDOM_EVENTS=[
       :{icon:'🤝',headline:'BANTUAN PEJABAT KORUP',detail:'Seorang pejabat korup proaktif menghapus catatan kriminal terbaru. Heat -'+reduc+'% dan bonus '+fmt(bonus)+'.',type:'good'};
   }},
   // REPUTATION
-  {w:6,fn:()=>{
+  {w:6,cat:'dunia',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const bonus=rand(2,8);G.rep+=bonus;
     addLog(EN?'⭐ RESPETO: Cartel stories spreading on the streets. +'+bonus+' Respeto':'⭐ RESPETO: Kisah kartel menyebar di jalanan. +'+bonus+' Respeto','event');
@@ -4211,7 +4309,7 @@ const RANDOM_EVENTS=[
       ?{icon:'⭐',headline:'REPUTATION RISING',detail:'Stories of your cartel\'s ruthlessness went viral on the streets. Respeto +'+bonus+'. Recruitment easier.',type:'good'}
       :{icon:'⭐',headline:'REPUTASI MENINGKAT',detail:'Cerita tentang ketegasan kartelmu viral di jalanan. Respeto +'+bonus+'. Rekrutmen lebih mudah.',type:'good'};
   }},
-  {w:4,fn:()=>{
+  {w:4,cat:'dunia',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const pen=rand(2,6);G.rep=Math.max(0,G.rep-pen);
     addLog(EN?'💬 BAD GOSSIP: Damaging rumors spreading. Respeto -'+pen:'💬 GOSIP NEGATIF: Kabar buruk menyebar. Respeto -'+pen,'bad');
@@ -4220,7 +4318,7 @@ const RANDOM_EVENTS=[
       :{icon:'💬',headline:'GOSIP NEGATIF',detail:'Seseorang menyebarkan desas-desus merusak tentang kartelmu. Respeto -'+pen+'. Buktikan mereka salah.',type:'bad'};
   }},
   // CREW
-  {w:5,fn:()=>{
+  {w:5,cat:'dunia',fn:()=>{
     const EN = window.NE_LANG === 'en';
     G.crew.soldado+=1;G.rep+=1;
     addLog(EN?'💪 RECRUIT: New Soldado joined voluntarily!':'💪 REKRUT: Soldado baru bergabung sukarela!','good');
@@ -4228,7 +4326,7 @@ const RANDOM_EVENTS=[
       ?{icon:'💪',headline:'NEW RECRUIT ARRIVED',detail:'A daring soldado joined after hearing your cartel\'s name. +1 free Soldado, Respeto +1.',type:'good'}
       :{icon:'💪',headline:'REKRUTAN BARU DATANG',detail:'Seorang soldado nekad bergabung setelah mendengar nama kartelmu. +1 Soldado gratis, Respeto +1.',type:'good'};
   }},
-  {w:4,fn:()=>{
+  {w:4,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     if(crewTotal()<=0)return null;
     if(G.crew.soldado>0)G.crew.soldado=Math.max(0,G.crew.soldado-1);
@@ -4237,7 +4335,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🏃',headline:'MEMBER FLED',detail:'A soldado escaped in the night, unable to handle the pressure. Lost 1 crew member.',type:'bad'}
       :{icon:'🏃',headline:'ANGGOTA KABUR',detail:'Seorang soldado melarikan diri di malam hari, tidak tahan tekanan. Kehilangan 1 crew.',type:'bad'};
   }},
-  {w:3,fn:()=>{
+  {w:3,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     if(G.crew.sicario<=0)return null;
     G.crew.sicario=Math.max(0,G.crew.sicario-1);
@@ -4247,7 +4345,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🏥',headline:'SICARIO BADLY WOUNDED',detail:'One sicario was wounded in an off-duty incident. Black market hospital cost '+fmt(loss)+'. -1 Sicario.',type:'bad'}
       :{icon:'🏥',headline:'SICARIO TERLUKA PARAH',detail:'Salah satu sicario terluka dalam insiden di luar tugas. Biaya rumah sakit gelap '+fmt(loss)+'. -1 Sicario.',type:'bad'};
   }},
-  {w:3,fn:()=>{
+  {w:3,cat:'ekonomi',fn:()=>{
     const EN = window.NE_LANG === 'en';
     if(G.crew.quimico<=0)return null;
     const bonus=rand(5,15)*G.crew.quimico*50;G.money+=bonus;
@@ -4257,7 +4355,7 @@ const RANDOM_EVENTS=[
       :{icon:'🧪',headline:'SINTESIS BATCH PREMIUM',detail:'Tim lab menghasilkan produk kualitas murni. Dijual langsung ke koneksi VIP. Bonus '+fmt(bonus)+'.',type:'good'};
   }},
   // TERRITORY
-  {w:5,fn:()=>{
+  {w:5,cat:'ekonomi',fn:()=>{
     const EN = window.NE_LANG === 'en';
     if(ownedTerrCount()===0)return null;
     const ownedZ=Object.keys(G.territory).filter(k=>G.territory[k]===2);
@@ -4268,7 +4366,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🏆',headline:'BONUS INCOME',detail:t.icon+' '+t.name+' reported exceptional sales today. Bonus payout +'+fmt(bonus)+'.',type:'good'}
       :{icon:'🏆',headline:'SETORAN EKSTRA',detail:t.icon+' '+t.name+' melaporkan penjualan luar biasa hari ini. Bonus setoran +'+fmt(bonus)+'.',type:'good'};
   }},
-  {w:4,fn:()=>{
+  {w:4,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     if(ownedTerrCount()===0)return null;
     const ownedZ=Object.keys(G.territory).filter(k=>G.territory[k]===2);
@@ -4279,7 +4377,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🔥',headline:'TERRITORY DISRUPTION',detail:t.icon+' '+t.name+' hit by a local conflict disrupting operations. Loss '+fmt(loss)+'.',type:'bad'}
       :{icon:'🔥',headline:'GANGGUAN DI WILAYAH',detail:t.icon+' '+t.name+' mengalami konflik lokal yang ganggu operasi. Kerugian '+fmt(loss)+'.',type:'bad'};
   }},
-  {w:3,fn:()=>{
+  {w:3,cat:'dunia',fn:()=>{
     const EN = window.NE_LANG === 'en';
     if(ownedTerrCount()===0)return null;
     const ownedZ=Object.keys(G.territory).filter(k=>G.territory[k]===2);
@@ -4293,7 +4391,7 @@ const RANDOM_EVENTS=[
       :{icon:'🛡',headline:'INISIATIF CREW',detail:'Tanpa diperintah, crew membenahi pos pertahanan di '+TERRITORIES[z].icon+' '+TERRITORIES[z].name+'. Fortifikasi naik ke level '+(prev+1)+'.',type:'good'};
   }},
   // RIVAL-RELATED
-  {w:5,fn:()=>{
+  {w:5,cat:'rival',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const nonAlly=G.rivals.filter(r=>r.rel!=='ally');
     if(!nonAlly.length)return null;
@@ -4304,7 +4402,7 @@ const RANDOM_EVENTS=[
       ?{icon:'💀',headline:'RIVAL INTERNAL CONFLICT',detail:r.icon+' '+r.name+' torn apart by infighting. Lost '+loss+' troops. Good moment to strike!',type:'intel'}
       :{icon:'💀',headline:'KONFLIK INTERNAL RIVAL',detail:r.icon+' '+r.name+' dilanda pertikaian dalam. Kehilangan '+loss+' pasukan. Momentum bagus untuk serangan!',type:'intel'};
   }},
-  {w:4,fn:()=>{
+  {w:4,cat:'rival',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const enemy=G.rivals.filter(r=>r.rel==='enemy'||r.rel==='war');
     if(!enemy.length)return null;
@@ -4315,7 +4413,7 @@ const RANDOM_EVENTS=[
       ?{icon:'⚠️',headline:'RIVAL REINFORCING',detail:r.icon+' '+r.name+' recruited '+newSol+' new troops. Aggression rising. Prepare your defenses!',type:'bad'}
       :{icon:'⚠️',headline:'RIVAL PERKUAT PASUKAN',detail:r.icon+' '+r.name+' merekrut '+newSol+' pasukan baru. Agresi meningkat. Persiapkan pertahananmu!',type:'bad'};
   }},
-  {w:3,fn:()=>{
+  {w:3,cat:'rival',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const neutral=G.rivals.filter(r=>r.rel==='neutral'||r.rel==='tense');
     if(!neutral.length)return null;
@@ -4327,7 +4425,7 @@ const RANDOM_EVENTS=[
       ?{icon:'😤',headline:'THREATENING MESSAGE RECEIVED',detail:r.icon+' '+r.name+' sent a courier with a provocative message. Relations increasingly tense. Stay alert!',type:'bad'}
       :{icon:'😤',headline:'PESAN ANCAMAN DITERIMA',detail:r.icon+' '+r.name+' mengirim kurir dengan pesan provokatif. Hubungan semakin tegang. Waspada!',type:'bad'};
   }},
-  {w:3,fn:()=>{
+  {w:3,cat:'rival',fn:()=>{
     const EN = window.NE_LANG === 'en';
     const nonAlly=G.rivals.filter(r=>r.rel!=='ally');
     if(!nonAlly.length)return null;
@@ -4339,7 +4437,7 @@ const RANDOM_EVENTS=[
       :{icon:'🔍',headline:'INTEL BOCOR!',detail:'Pengkhianat dalam '+r.icon+' '+r.name+' membocorkan data pasukan dan rencana mereka secara diam-diam.',type:'intel'};
   }},
   // SPECIAL & RARE
-  {w:2,fn:()=>{
+  {w:2,cat:'rival',fn:()=>{
     const EN = window.NE_LANG === 'en';
     G.rivals.forEach(r=>{r.aggression=Math.max(25,r.aggression-rand(5,15));});
     addLog(EN?'🕊️ SUMMIT: Boss meeting. Tensions temporarily drop.':'🕊️ SUMMIT: Pertemuan para boss. Ketegangan sementara turun.','event');
@@ -4347,7 +4445,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🕊️',headline:'BOSS SUMMIT',detail:'All cartel heads secretly met at a neutral location. City tensions eased temporarily. All faction aggression lowered.',type:'intel'}
       :{icon:'🕊️',headline:'PERTEMUAN PARA BOSS',detail:'Semua kepala kartel diam-diam bertemu di lokasi netral. Ketegangan kota mereda sementara. Agresi semua faksi turun.',type:'intel'};
   }},
-  {w:2,fn:()=>{
+  {w:2,cat:'rival',fn:()=>{
     const EN = window.NE_LANG === 'en';
     if(G.rivals.length<2)return null;
     const idx1=rand(0,G.rivals.length-1);
@@ -4362,7 +4460,7 @@ const RANDOM_EVENTS=[
       ?{icon:'💣',headline:'ALL-OUT WAR ERUPTS!',detail:r1.icon+' '+r1.name+' vs '+r2.icon+' '+r2.name+' — open conflict! Golden opportunity while they weaken each other.',type:'war'}
       :{icon:'💣',headline:'PERANG BESAR MELETUS!',detail:r1.icon+' '+r1.name+' vs '+r2.icon+' '+r2.name+' — konflik terbuka! Kesempatan emas saat mereka saling melemahkan.',type:'war'};
   }},
-  {w:1,fn:()=>{
+  {w:1,cat:'rival',fn:()=>{
     const EN = window.NE_LANG === 'en';
     G.rivals.forEach(r=>{
       if(!r.npcRels)return;
@@ -4377,7 +4475,7 @@ const RANDOM_EVENTS=[
       ?{icon:'🏳️',headline:'CITY-WIDE CEASEFIRE',detail:'A mysterious event forced all factions to stop fighting briefly. All NPC conflicts ended temporarily.',type:'intel'}
       :{icon:'🏳️',headline:'GENCATAN SENJATA KOTA',detail:'Peristiwa misterius memaksa semua faksi berhenti berperang sejenak. Semua konflik NPC berakhir sementara.',type:'intel'};
   }},
-  {w:4,fn:()=>{
+  {w:4,cat:'ekonomi',fn:()=>{
     const EN = window.NE_LANG === 'en';
     if(!G.items.lab_basic)return null;
     const amount=rand(80,350);G.money-=amount;
@@ -4386,7 +4484,7 @@ const RANDOM_EVENTS=[
       ?{icon:'⚗️',headline:'LAB SUPPLIES DEPLETED',detail:'Chemicals running low. Underground supplier charging '+fmt(amount)+' for emergency resupply.',type:'intel'}
       :{icon:'⚗️',headline:'SUPLAI LAB HABIS',detail:'Bahan kimia menipis. Pemasok gelap minta '+fmt(amount)+' untuk resupply darurat.',type:'intel'};
   }},
-  {w:3,fn:()=>{
+  {w:3,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     if(!G.items.lab_basic)return null;
     const h=rand(6,16)*getHeatMult();G.heat=clamp(G.heat+h,0,100);
@@ -4395,7 +4493,7 @@ const RANDOM_EVENTS=[
       ?{icon:'💥',headline:'LAB INCIDENT',detail:'A small explosion drew attention from neighbors. Someone called the police. Heat +'+h.toFixed(0)+'%.',type:'bad'}
       :{icon:'💥',headline:'INSIDEN DI LAB',detail:'Ledakan kecil menarik perhatian tetangga. Ada yang lapor ke polisi. Heat +'+h.toFixed(0)+'%.',type:'bad'};
   }},
-  {w:2,fn:()=>{
+  {w:2,cat:'kriminal',fn:()=>{
     const EN = window.NE_LANG === 'en';
     G.money+=rand(300,900);
     const r=G.rivals[rand(0,G.rivals.length-1)];
@@ -4404,6 +4502,71 @@ const RANDOM_EVENTS=[
     return EN
       ?{icon:'🔫',headline:'DARK OP SUCCESS',detail:'Team quietly eliminated an important rival target. Bonus money received and enemy troops reduced.',type:'good'}
       :{icon:'🔫',headline:'OPERASI GELAP BERHASIL',detail:'Tim diam-diam mengeksekusi target penting rival. Bonus uang masuk dan pasukan musuh berkurang.',type:'good'};
+  }},
+  // WORLD NEWS: new categories (politik, ekonomi krisis, kerusuhan wilayah)
+  {w:3,cat:'politik',fn:()=>{
+    const EN = window.NE_LANG === 'en';
+    const corrupt=Math.random()<0.5;
+    if(corrupt){
+      const reduc=rand(10,20);G.heat=clamp(G.heat-reduc,0,100);
+      addLog(EN?'👮 NEW CHIEF: A corrupt chief takes over. Heat -'+reduc+'%':'👮 KAPOLSEK BARU: Kepala polisi korup menjabat. Heat -'+reduc+'%','event');
+      return EN
+        ?{icon:'👮',headline:'NEW POLICE CHIEF: CORRUPT',detail:'The newly appointed chief is known to look the other way for the right price. Heat -'+reduc+'%.',type:'good'}
+        :{icon:'👮',headline:'KAPOLSEK BARU: KORUP',detail:'Kepala polisi yang baru dilantik dikenal mau menutup mata demi bayaran. Heat -'+reduc+'%.',type:'good'};
+    }
+    const inc=rand(10,20)*getHeatMult();G.heat=clamp(G.heat+inc,0,100);
+    addLog(EN?'👮 NEW CHIEF: A hardline chief takes over. Heat +'+inc.toFixed(0)+'%':'👮 KAPOLSEK BARU: Kepala polisi garis keras menjabat. Heat +'+inc.toFixed(0)+'%','bad');
+    return EN
+      ?{icon:'👮',headline:'NEW POLICE CHIEF: HARDLINE',detail:'The newly appointed chief has vowed to crack down on organized crime. Heat +'+inc.toFixed(0)+'%.',type:'bad'}
+      :{icon:'👮',headline:'KAPOLSEK BARU: GARIS KERAS',detail:'Kepala polisi yang baru dilantik berjanji memberantas kejahatan terorganisir. Heat +'+inc.toFixed(0)+'%.',type:'bad'};
+  }},
+  {w:2,cat:'politik',fn:()=>{
+    const EN = window.NE_LANG === 'en';
+    const inc=rand(15,30)*getHeatMult();G.heat=clamp(G.heat+inc,0,100);
+    addLog(EN?'🏛️ GOVERNMENT: National anti-narcotics operation launched! Heat +'+inc.toFixed(0)+'%':'🏛️ PEMERINTAH: Operasi anti-narkoba nasional diluncurkan! Heat +'+inc.toFixed(0)+'%','bad');
+    return EN
+      ?{icon:'🏛️',headline:'GOVERNMENT CRACKDOWN',detail:'The government announced a nationwide anti-narcotics operation. All cartels on high alert. Heat +'+inc.toFixed(0)+'%.',type:'war'}
+      :{icon:'🏛️',headline:'OPERASI BESAR PEMERINTAH',detail:'Pemerintah mengumumkan operasi anti-narkoba nasional. Semua kartel siaga tinggi. Heat +'+inc.toFixed(0)+'%.',type:'war'};
+  }},
+  {w:3,cat:'ekonomi',fn:()=>{
+    const EN = window.NE_LANG === 'en';
+    const keys=Object.keys(DRUGS);
+    keys.forEach(k=>{
+      const crash=Math.floor(G.prices[k]*rand(20,40)/100);
+      G.prevPrices[k]=G.prices[k];
+      G.prices[k]=Math.max(DRUGS[k].range[0],G.prices[k]-crash);
+    });
+    addLog(EN?'💥 ECONOMIC CRISIS: Street prices collapsing citywide!':'💥 KRISIS EKONOMI: Harga jalanan ambruk se-kota!','bad');
+    return EN
+      ?{icon:'💥',headline:'MARKET CRISIS',detail:'A citywide economic downturn is crushing street prices across the board (all drugs -20% to -40%). Hold your stock if you can afford to wait.',type:'bad'}
+      :{icon:'💥',headline:'PASAR DILANDA KRISIS',detail:'Resesi ekonomi melanda kota, harga jalanan anjlok di semua lini (semua obat -20% s/d -40%). Tahan stokmu kalau masih sanggup menunggu.',type:'bad'};
+  }},
+  {w:3,cat:'kriminal',fn:()=>{
+    const EN = window.NE_LANG === 'en';
+    const allZ=Object.keys(TERRITORIES);
+    const z=allZ[rand(0,allZ.length-1)];
+    const t=TERRITORIES[z];
+    const owner=G.territory[z];
+    if(owner===2){
+      const loss=Math.floor(t.income*rand(15,35)/100);G.money=Math.max(0,G.money-loss);
+      const h=rand(5,12)*getHeatMult();G.heat=clamp(G.heat+h,0,100);
+      addLog(EN?'🔥 RIOT: Unrest erupted in '+t.name+'! -'+fmt(loss)+', Heat +'+h.toFixed(0)+'%':'🔥 KERUSUHAN: Kerusuhan pecah di '+t.name+'! -'+fmt(loss)+', Heat +'+h.toFixed(0)+'%','bad');
+      return EN
+        ?{icon:'🔥',headline:'RIOT IN YOUR TERRITORY',detail:t.icon+' '+t.name+' hit by civil unrest. Operations disrupted: -'+fmt(loss)+'. Heat +'+h.toFixed(0)+'%.',type:'bad'}
+        :{icon:'🔥',headline:'KERUSUHAN DI WILAYAHMU',detail:t.icon+' '+t.name+' dilanda kerusuhan warga. Operasi terganggu: -'+fmt(loss)+'. Heat +'+h.toFixed(0)+'%.',type:'bad'};
+    }
+    const rival=G.rivals.find(r=>r.zones.includes(z));
+    if(rival){
+      const loss=rand(1,3);rival.soldiers=Math.max(0,rival.soldiers-loss);rival.morale=Math.max(10,rival.morale-rand(5,15));
+      addLog(EN?'🔥 RIOT: Unrest hit '+rival.name+'\'s turf in '+t.name+'!':'🔥 KERUSUHAN: Kerusuhan landa wilayah '+rival.name+' di '+t.name+'!','event');
+      return EN
+        ?{icon:'🔥',headline:'RIOT HITS RIVAL TURF',detail:t.icon+' '+t.name+', controlled by '+rival.icon+' '+rival.name+', erupted in unrest. They lost '+loss+' troops. Good time to strike!',type:'intel'}
+        :{icon:'🔥',headline:'KERUSUHAN DI WILAYAH RIVAL',detail:t.icon+' '+t.name+', dikuasai '+rival.icon+' '+rival.name+', dilanda kerusuhan. Mereka kehilangan '+loss+' pasukan. Saat yang tepat menyerang!',type:'intel'};
+    }
+    addLog(EN?'🔥 RIOT: Unrest reported in unclaimed '+t.name+'.':'🔥 KERUSUHAN: Kerusuhan dilaporkan di '+t.name+' yang belum dikuasai.','event');
+    return EN
+      ?{icon:'🔥',headline:'UNREST IN '+t.name.toUpperCase(),detail:t.icon+' '+t.name+' (unclaimed) is in chaos. Rival factions may be weakened if they try to move in.',type:'intel'}
+      :{icon:'🔥',headline:'KERUSUHAN DI '+t.name.toUpperCase(),detail:t.icon+' '+t.name+' (belum dikuasai) kacau balau. Faksi rival bisa melemah jika mencoba masuk.',type:'intel'};
   }}
 ];
 
@@ -4543,6 +4706,7 @@ function startGame(){
 // Migration helper — ensure all territory keys exist after load
 function migrateState(){
   if(!G.garrison)G.garrison={};
+  if(!G.todayNews)G.todayNews=[];
   if(G._debtDays===undefined)G._debtDays=0;
   if(!G.rivalIntel)G.rivalIntel={};
   // Backward compat: save lama menyimpan rivalIntel[id]=true (boolean)
@@ -4772,6 +4936,83 @@ function toggleMorePanel(btn){
     if(overlay)overlay.classList.add('open');
     if(btn)btn.classList.add('more-on');
   }
+}
+
+// ─── WORLD NEWS ──────────────────────────────────
+const WN_CATS={semua:{icon:'🌐'},politik:{icon:'🏛️'},ekonomi:{icon:'💰'},kriminal:{icon:'🔫'},dunia:{icon:'🌆'},rival:{icon:'💀'}};
+function openWorldNews(){
+  closeMorePanel();
+  window._wnTab='semua';
+  _wnRender();
+  const scr=$('scr-worldnews'); if(scr)scr.classList.add('on');
+}
+function closeWorldNews(){
+  const scr=$('scr-worldnews'); if(scr)scr.classList.remove('on');
+}
+function wnSwitchTab(cat){
+  window._wnTab=cat;
+  _wnRenderList();
+  document.querySelectorAll('.wn-tab').forEach(b=>b.classList.toggle('on',b.dataset.cat===cat));
+}
+function _wnChipCls(type){
+  if(type==='good')return 'pos';
+  if(type==='bad'||type==='war')return 'neg';
+  return 'neutral';
+}
+function _wnExtractImpact(text){
+  if(!text)return [];
+  const matches=text.match(/[+-]\$?\d+(?:[.,]\d+)*%?K?/g)||[];
+  const seen=new Set();const out=[];
+  matches.forEach(m=>{if(!seen.has(m)){seen.add(m);out.push(m);}});
+  return out.slice(0,3);
+}
+function _wnEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function _wnRender(){
+  const EN=window.NE_LANG==='en';
+  if($('wn-sub'))$('wn-sub').textContent=EN?'Latest news from across the world of Narco Empire':'Berita terbaru dari seluruh dunia Narco Empire';
+  if($('wn-day'))$('wn-day').textContent=G.day;
+  if($('wn-day-l'))$('wn-day-l').textContent=EN?'DAY':'HARI';
+  if($('wn-foot'))$('wn-foot').textContent=EN?'ℹ️ News refreshes every new day':'ℹ️ Berita diperbarui setiap pergantian hari';
+  const tabDefs=[['semua',EN?'All':'Semua'],['politik',EN?'Politics':'Politik'],['ekonomi',EN?'Economy':'Ekonomi'],['kriminal',EN?'Crime':'Kriminal'],['dunia',EN?'World':'Dunia'],['rival','Rival']];
+  const tabsEl=$('wn-tabs');
+  if(tabsEl)tabsEl.innerHTML=tabDefs.map(([c,lbl])=>`<div class="wn-tab${c==='semua'?' on':''}" data-cat="${c}" onclick="wnSwitchTab('${c}')">${WN_CATS[c].icon} ${_wnEsc(lbl)}</div>`).join('');
+  _wnRenderList();
+}
+function _wnRenderList(){
+  const EN=window.NE_LANG==='en';
+  const all=(G.todayNews||[]).slice().reverse();
+  const cat=window._wnTab||'semua';
+  const items=cat==='semua'?all:all.filter(n=>n.cat===cat);
+  const body=$('wn-body');
+  if(!body)return;
+  if(!items.length){
+    body.innerHTML=`<div class="wn-empty"><div class="wn-empty-ic">📭</div>${EN?'No news in this category today.':'Tidak ada berita di kategori ini hari ini.'}</div>`;
+    return;
+  }
+  const hero=items[0];
+  const rest=items.slice(1);
+  const heroChips=_wnExtractImpact(hero.detail).map(t=>`<span class="wn-chip ${_wnChipCls(hero.type)}">${_wnEsc(t)}</span>`).join('');
+  let html=`<div class="wn-hero">
+    <div class="wn-hero-badge"><span>🔴</span><span class="wn-hero-badge-tx">${EN?'BREAKING NEWS':'BERITA UTAMA'}</span></div>
+    <div class="wn-hero-ic">${hero.icon}</div>
+    <div class="wn-hero-cat">${(WN_CATS[hero.cat]||WN_CATS.dunia).icon} ${_wnEsc((hero.cat||'dunia').toUpperCase())} · ${EN?'DAY':'HARI'} ${hero.day||G.day}</div>
+    <div class="wn-hero-hl">${_wnEsc(hero.headline)}</div>
+    <div class="wn-hero-detail">${_wnEsc(hero.detail)}</div>
+    ${heroChips?`<div class="wn-impact-row">${heroChips}</div>`:''}
+  </div>`;
+  rest.forEach(n=>{
+    const chips=_wnExtractImpact(n.detail).map(t=>`<span class="wn-chip ${_wnChipCls(n.type)}">${_wnEsc(t)}</span>`).join('');
+    html+=`<div class="wn-item">
+      <div class="wn-item-ic">${n.icon}</div>
+      <div class="wn-item-body">
+        <div class="wn-item-meta"><b>${_wnEsc((n.cat||'dunia').toUpperCase())}</b> · ${EN?'DAY':'HARI'} ${n.day||G.day}</div>
+        <div class="wn-item-hl">${_wnEsc(n.headline)}</div>
+        <div class="wn-item-detail">${_wnEsc(n.detail)}</div>
+        ${chips?`<div class="wn-item-impact">${chips}</div>`:''}
+      </div>
+    </div>`;
+  });
+  body.innerHTML=html;
 }
 
 function closeMorePanel(){
@@ -5107,6 +5348,7 @@ function confirmAdvanceDay(){
 // ── ADVANCE DAY ────────────────────────────────────
 function advanceDay(){
   _newsQueue=[];  // reset news queue for the new day
+  G.todayNews=[];  // reset World News edition for the new day
   G.day++;G.timeSlot=0;G.actionsLeft=8;
   // ── FIX: Hangover dari Cantina — kurangi 1 action slot hari ini ──
   // Cek SETELAH reset ke 5, lalu override ke 4.
@@ -6180,7 +6422,7 @@ function maybeRandomEvent(){
         usedIdx.add(i);
         try{
           const result=RANDOM_EVENTS[i].fn();
-          if(result)addNews(result.icon,result.headline,result.detail,result.type);
+          if(result)addNews(result.icon,result.headline,result.detail,result.type,RANDOM_EVENTS[i].cat);
         }catch(e){}
         break;
       }
@@ -8091,8 +8333,8 @@ function openSettings(fromGame) {
   if (ctxSub) {
     const EN = window.NE_LANG === 'en';
     ctxSub.textContent = _fromGame
-      ? ('NARCO EMPIRE v1.3.6 · ' + (EN ? 'IN-GAME' : 'DALAM GAME'))
-      : 'NARCO EMPIRE v1.3.6';
+      ? ('NARCO EMPIRE v1.3.7 · ' + (EN ? 'IN-GAME' : 'DALAM GAME'))
+      : 'NARCO EMPIRE v1.3.7';
   }
   document.getElementById('scr-settings').classList.add('on');
 }
@@ -13708,8 +13950,8 @@ window.applyLangToDOM = function(){
     const fromGame = (typeof _settingsFromGame !== 'undefined') && _settingsFromGame;
     if(ingame) ingame.style.display = fromGame ? '' : 'none';
     if(ctxSub) ctxSub.textContent = fromGame
-      ? ('NARCO EMPIRE v1.3.6 · ' + (EN ? 'IN-GAME' : 'DALAM GAME'))
-      : 'NARCO EMPIRE v1.3.6';
+      ? ('NARCO EMPIRE v1.3.7 · ' + (EN ? 'IN-GAME' : 'DALAM GAME'))
+      : 'NARCO EMPIRE v1.3.7';
   }
 };
 
@@ -13879,7 +14121,7 @@ window.addLog = function(msg, type){
     <div class="slot-panel-hdr">
       <div>
         <div class="slot-panel-hdr-t">⚙ <span data-t="s_title">PENGATURAN</span></div>
-        <div class="slot-panel-hdr-sub" id="settings-ctx-sub">NARCO EMPIRE v1.3.6</div>
+        <div class="slot-panel-hdr-sub" id="settings-ctx-sub">NARCO EMPIRE v1.3.7</div>
       </div>
       <button class="slot-close-btn" onclick="closeSettings()">✕ <span data-t="close">TUTUP</span></button>
     </div>
@@ -13979,6 +14221,27 @@ window.addLog = function(msg, type){
 
 
 <!-- ═══════ SUPPORT / SUPPORTER PANEL ═══════ -->
+<!-- ═══════ WORLD NEWS ═══════ -->
+<div id="scr-worldnews">
+  <div class="wn-panel">
+    <div class="wn-hdr">
+      <div class="wn-hdr-ic">🌐</div>
+      <div class="wn-hdr-info">
+        <div class="wn-hdr-title" id="wn-title">WORLD NEWS</div>
+        <div class="wn-hdr-sub" id="wn-sub">Berita terbaru dari seluruh dunia Narco Empire</div>
+      </div>
+      <div class="wn-hdr-day">
+        <div class="wn-hdr-day-n" id="wn-day">1</div>
+        <div class="wn-hdr-day-l" id="wn-day-l">HARI</div>
+      </div>
+      <button class="wn-close-btn" onclick="closeWorldNews()">✕</button>
+    </div>
+    <div class="wn-tabs" id="wn-tabs"></div>
+    <div class="wn-body" id="wn-body"></div>
+    <div class="wn-foot" id="wn-foot">ℹ️ Berita diperbarui setiap pergantian hari</div>
+  </div>
+</div>
+
 <div id="scr-support">
   <div class="ne-sup-panel">
     <div class="slot-panel-hdr">
@@ -15715,7 +15978,7 @@ window.openSettings=function(fromGame){
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    KONFIGURASI — HANYA EDIT BAGIAN INI
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-const GAME_VERSION      = '1.3.6';
+const GAME_VERSION      = '1.3.7';
 const VERSION_MANIFEST_URL =
   'https://raw.githubusercontent.com/JovanSaputra/Narco-empire/main/version.json';
 /*
