@@ -1,7 +1,7 @@
 <div align="center">
 
-# 💀 NARCO EMPIRE v1.3.6
-LAST UPDATE : 29 Nov 2026
+# 💀 NARCO EMPIRE v1.3.7
+LAST UPDATE : 3 Dec 2026
 
 what's new :
 • New option to reduce heat
